@@ -1,0 +1,18 @@
+{
+  "id": "screen2process",
+  "title": "Screen2Process",
+  "category": "business-analysis",
+  "summary": "See the process behind the screen.",
+  "useCase": "Turn a recording event log into a traceable process map, handoff analysis, wait-time analysis and ranked automation opportunities. Video sampling and optional model-assisted drafting are separate capabilities; the default tool consumes event data.",
+  "output": "An HTML process report, BPMN 2.0 diagram, SOP, automation candidates, JSON, and share card.",
+  "platform": "Python CLI + offline viewer",
+  "type": "tool",
+  "rank": -53,
+  "helpers": [],
+  "image": "assets/tools/screen2process-900.webp",
+  "imageAlt": "Conceptual editorial cover for Screen2Process.",
+  "repository": "https://github.com/yashkkapilesh/screen2process",
+  "download": "downloads/tools/screen2process-source.zip",
+  "page": "resources/screen2process.html",
+  "launch": "tools/github/screen2process/app/"
+}
