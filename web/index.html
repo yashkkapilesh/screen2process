@@ -77,6 +77,16 @@ footer{margin-top:88px;padding:24px 0 48px;border-top:1px solid var(--rule)}
 @media (max-width:760px){.figs{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.figs div{border:0;margin:0;padding:12px 0;border-top:1px solid var(--field-rule)}.figs dd{font-size:32px}.cands li{grid-template-columns:32px minmax(0,1fr)}.cands .save{grid-column:2;text-align:left}.process{grid-template-columns:104px minmax(0,1fr)}}
 @media (max-width:560px){h1{font-size:36px}.reel{width:calc((100% - 36px) * min(var(--n),3) / 3 + (min(var(--n),3) - 1) * 8px + 20px)}.frames{grid-template-columns:repeat(min(var(--n),3),minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Keyboard, touch and long-content polish. Native tool colors and visualizations are retained. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+button:disabled{cursor:not-allowed;opacity:.5}
+button,input,select,textarea{font:inherit}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px}
+textarea{line-height:1.5}
+@media(max-width:680px){pre{max-width:100%;overflow-x:auto}input,select,textarea{max-width:100%}button{min-height:44px}h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{button,input[type=file],.toast{display:none!important}thead{display:table-header-group}}
 </style>
 </head>
 <body>
