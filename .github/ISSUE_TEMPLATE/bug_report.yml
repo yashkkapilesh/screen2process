@@ -1,0 +1,33 @@
+name: Bug report
+description: A number looks wrong, a file will not load, or a report renders badly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping! Please do not paste real recordings, customer data or names; a few made-up events that reproduce the issue are perfect."
+  - type: input
+    id: version
+    attributes:
+      label: screen2process version
+      placeholder: "screen2process --version"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal event log and command
+      description: A few events (JSON or CSV) that reproduce it, and the exact command.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: "e.g. expected 2 handoffs, got 3; or the BPMN does not open in bpmn.io; or the card text overlaps the film strip."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, Python version and (for the viewer) browser

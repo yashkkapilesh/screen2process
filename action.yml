@@ -1,0 +1,71 @@
+name: screen2process
+description: Map an as-is process from a click log into BPMN, an SOP and ranked automation candidates, and gate on it
+author: yashkkapilesh
+branding:
+  icon: film
+  color: orange
+inputs:
+  events:
+    description: Path to the event log (JSON, JSON Lines or CSV)
+    required: true
+  max-automatable:
+    description: Fail if more than this percentage of a run could be automated (empty = no gate)
+    required: false
+    default: ""
+  max-handoffs:
+    description: Fail if the process switches apps more than this many times (empty = no gate)
+    required: false
+    default: ""
+  out-dir:
+    description: Where to write HTML, BPMN, SOP, JSON, SVG card and badge
+    required: false
+    default: screen2process-report
+  hide-values:
+    description: Drop typed and copied values from every output
+    required: false
+    default: "true"
+  python-version:
+    description: Python version to use
+    required: false
+    default: "3.12"
+outputs:
+  automatable-share:
+    description: Share of a run a script could take over (0 to 1)
+    value: ${{ steps.run.outputs.automatable_share }}
+  handoffs:
+    description: Number of app switches
+    value: ${{ steps.run.outputs.handoffs }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install screen2process from this action's checkout
+      shell: bash
+      run: python -m pip install --quiet "$GITHUB_ACTION_PATH"
+    - name: Run
+      id: run
+      shell: bash
+      env:
+        S2P_EVENTS: ${{ inputs.events }}
+        S2P_MAX_AUTO: ${{ inputs.max-automatable }}
+        S2P_MAX_HANDOFFS: ${{ inputs.max-handoffs }}
+        S2P_DIR: ${{ inputs.out-dir }}
+        S2P_HIDE: ${{ inputs.hide-values }}
+      run: |
+        set -euo pipefail
+        set -f
+        args=("$S2P_EVENTS" --out-dir "$S2P_DIR" --summary "$GITHUB_STEP_SUMMARY" -q --no-color)
+        if [ "$S2P_HIDE" = "true" ]; then args+=(--hide-values); fi
+        if [ -n "$S2P_MAX_AUTO" ]; then args+=(--max-automatable "$S2P_MAX_AUTO"); fi
+        if [ -n "$S2P_MAX_HANDOFFS" ]; then args+=(--max-handoffs "$S2P_MAX_HANDOFFS"); fi
+        status=0
+        screen2process "${args[@]}" || status=$?
+        python - "$S2P_DIR/process.json" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        d = json.load(open(sys.argv[1], encoding="utf-8"))["summary"]
+        print(f"automatable_share={d['automatable_share']}")
+        print(f"handoffs={d['handoffs']}")
+        PY
+        exit "$status"

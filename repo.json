@@ -1,0 +1,6 @@
+{
+  "name": "screen2process",
+  "description": "As-is processes from screen recordings and click logs. Feed it an event log; get the steps, systems, handoffs and waits, BPMN 2.0 that opens in bpmn.io, an SOP, and ranked automation candidates: \"47% of invoice entry is copying data between systems\". Film contact-sheet report, offline viewer. Local, deterministic, stdlib only.",
+  "topics": ["product-management", "business-analysis", "bpmn", "process-mining", "task-mining", "sop", "rpa", "automation", "screen-recording", "cli", "python", "agent-skills"],
+  "homepage": ""
+}

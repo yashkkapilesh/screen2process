@@ -1,0 +1,2191 @@
+{
+  "tool": "screen2process",
+  "version": "0.1.0",
+  "finding": "47% of vendor invoice entry is copying data between systems",
+  "hero": "47%",
+  "context": "A 5m 26s recording: 34 steps across 5 systems, 27 handoffs and 1m 29s waiting. A script or integration could take over about 3m 39s of every run, 146 hours a year at 50 runs a week.",
+  "recording": {
+    "title": "Vendor invoice entry",
+    "recorded": "2026-12-02",
+    "recorder": "click log export",
+    "actor": "AP clerk",
+    "source": "invoice-entry.json"
+  },
+  "summary": {
+    "duration": 325.8,
+    "active": 236.8,
+    "waiting": 89.0,
+    "wait_share": 0.273,
+    "automatable": 219.06,
+    "automatable_share": 0.672,
+    "steps": 34,
+    "systems": 5,
+    "handoffs": 27,
+    "people_handoffs": 1,
+    "transfers": 15,
+    "loops": 1
+  },
+  "steps": [
+    {
+      "index": 1,
+      "timecode": "00:00",
+      "start": 0.0,
+      "app": "SAP GUI",
+      "window": "SAP Easy Access",
+      "actor": "AP clerk",
+      "kind": "open",
+      "label": "Open FB60",
+      "active": 0.0,
+      "wait_after": 14.0,
+      "wait_on": "SAP GUI",
+      "loop": 0,
+      "iteration": 0,
+      "fields": [],
+      "events": [
+        {
+          "t": 0.0,
+          "action": "open",
+          "target": "FB60",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "timecode": "00:14",
+      "start": 14.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "type",
+      "label": "Type company code in FB60 Vendor invoice",
+      "active": 9.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 0,
+      "iteration": 0,
+      "fields": [
+        "Company code"
+      ],
+      "events": [
+        {
+          "t": 14.0,
+          "action": "click",
+          "target": "Company code",
+          "text": ""
+        },
+        {
+          "t": 17.0,
+          "action": "type",
+          "target": "Company code",
+          "text": "1000"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "timecode": "00:23",
+      "start": 23.0,
+      "app": "Outlook",
+      "window": "Inbox - Accounts Payable",
+      "actor": "AP clerk",
+      "kind": "open",
+      "label": "Open INV-2291.pdf",
+      "active": 9.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [],
+      "events": [
+        {
+          "t": 23.0,
+          "action": "click",
+          "target": "Invoice INV-2291 from Northwind Traders",
+          "text": ""
+        },
+        {
+          "t": 27.0,
+          "action": "open",
+          "target": "INV-2291.pdf",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "timecode": "00:32",
+      "start": 32.0,
+      "app": "Acrobat",
+      "window": "INV-2291.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy vendor ID from INV-2291.pdf",
+      "active": 9.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [
+        "Vendor ID"
+      ],
+      "events": [
+        {
+          "t": 32.0,
+          "action": "scroll",
+          "target": "Invoice header",
+          "text": ""
+        },
+        {
+          "t": 38.0,
+          "action": "copy",
+          "target": "Vendor ID",
+          "text": "V-10442"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "timecode": "00:41",
+      "start": 41.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "paste",
+      "label": "Paste vendor into SAP GUI",
+      "active": 9.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [
+        "Vendor"
+      ],
+      "events": [
+        {
+          "t": 41.0,
+          "action": "paste",
+          "target": "Vendor",
+          "text": "V-10442"
+        },
+        {
+          "t": 45.0,
+          "action": "click",
+          "target": "Vendor lookup",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "timecode": "00:50",
+      "start": 50.0,
+      "app": "Acrobat",
+      "window": "INV-2291.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy invoice number from INV-2291.pdf",
+      "active": 3.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [
+        "Invoice number"
+      ],
+      "events": [
+        {
+          "t": 50.0,
+          "action": "copy",
+          "target": "Invoice number",
+          "text": "INV-2291"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "timecode": "00:53",
+      "start": 53.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "paste",
+      "label": "Paste reference into SAP GUI",
+      "active": 5.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [
+        "Reference"
+      ],
+      "events": [
+        {
+          "t": 53.0,
+          "action": "paste",
+          "target": "Reference",
+          "text": "INV-2291"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "timecode": "00:58",
+      "start": 58.0,
+      "app": "Acrobat",
+      "window": "INV-2291.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy total amount from INV-2291.pdf",
+      "active": 3.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [
+        "Total amount"
+      ],
+      "events": [
+        {
+          "t": 58.0,
+          "action": "copy",
+          "target": "Total amount",
+          "text": "4,812.50"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "timecode": "01:01",
+      "start": 61.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "submit",
+      "label": "Post FB60 Vendor invoice",
+      "active": 10.0,
+      "wait_after": 22.0,
+      "wait_on": "SAP GUI",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [
+        "Amount"
+      ],
+      "events": [
+        {
+          "t": 61.0,
+          "action": "paste",
+          "target": "Amount",
+          "text": "4,812.50"
+        },
+        {
+          "t": 67.0,
+          "action": "click",
+          "target": "Tax code V1",
+          "text": ""
+        },
+        {
+          "t": 71.0,
+          "action": "submit",
+          "target": "Post",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "timecode": "01:33",
+      "start": 93.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "read",
+      "label": "Read document number in FB60 Vendor invoice",
+      "active": 7.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [
+        "Document number"
+      ],
+      "events": [
+        {
+          "t": 93.0,
+          "action": "read",
+          "target": "Document number",
+          "text": "5100004471"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "timecode": "01:40",
+      "start": 100.0,
+      "app": "Excel",
+      "window": "AP tracker.xlsx",
+      "actor": "AP clerk",
+      "kind": "type",
+      "label": "Type document number, amount and vendor in AP tracker.xlsx",
+      "active": 19.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [
+        "Document number",
+        "Amount",
+        "Vendor"
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "action": "click",
+          "target": "Next empty row",
+          "text": ""
+        },
+        {
+          "t": 104.0,
+          "action": "type",
+          "target": "Document number",
+          "text": "5100004471"
+        },
+        {
+          "t": 109.0,
+          "action": "type",
+          "target": "Amount",
+          "text": "4,812.50"
+        },
+        {
+          "t": 113.0,
+          "action": "type",
+          "target": "Vendor",
+          "text": "Northwind Traders"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "timecode": "01:59",
+      "start": 119.0,
+      "app": "Outlook",
+      "window": "Inbox - Accounts Payable",
+      "actor": "AP clerk",
+      "kind": "submit",
+      "label": "Move to Processed",
+      "active": 5.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 1,
+      "fields": [],
+      "events": [
+        {
+          "t": 119.0,
+          "action": "submit",
+          "target": "Move to Processed",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "timecode": "02:04",
+      "start": 124.0,
+      "app": "Outlook",
+      "window": "Inbox - Accounts Payable",
+      "actor": "AP clerk",
+      "kind": "open",
+      "label": "Open INV-8830.pdf",
+      "active": 7.6,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [],
+      "events": [
+        {
+          "t": 124.0,
+          "action": "click",
+          "target": "Invoice INV-8830 from Contoso Paper",
+          "text": ""
+        },
+        {
+          "t": 127.4,
+          "action": "open",
+          "target": "INV-8830.pdf",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "timecode": "02:12",
+      "start": 131.6,
+      "app": "Acrobat",
+      "window": "INV-8830.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy vendor ID from INV-8830.pdf",
+      "active": 7.6,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [
+        "Vendor ID"
+      ],
+      "events": [
+        {
+          "t": 131.6,
+          "action": "scroll",
+          "target": "Invoice header",
+          "text": ""
+        },
+        {
+          "t": 136.7,
+          "action": "copy",
+          "target": "Vendor ID",
+          "text": "V-20017"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "timecode": "02:19",
+      "start": 139.2,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "paste",
+      "label": "Paste vendor into SAP GUI",
+      "active": 7.6,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [
+        "Vendor"
+      ],
+      "events": [
+        {
+          "t": 139.2,
+          "action": "paste",
+          "target": "Vendor",
+          "text": "V-20017"
+        },
+        {
+          "t": 142.6,
+          "action": "click",
+          "target": "Vendor lookup",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "timecode": "02:27",
+      "start": 146.8,
+      "app": "Acrobat",
+      "window": "INV-8830.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy invoice number from INV-8830.pdf",
+      "active": 2.5,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [
+        "Invoice number"
+      ],
+      "events": [
+        {
+          "t": 146.8,
+          "action": "copy",
+          "target": "Invoice number",
+          "text": "INV-8830"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "timecode": "02:29",
+      "start": 149.3,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "paste",
+      "label": "Paste reference into SAP GUI",
+      "active": 4.2,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [
+        "Reference"
+      ],
+      "events": [
+        {
+          "t": 149.3,
+          "action": "paste",
+          "target": "Reference",
+          "text": "INV-8830"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "timecode": "02:34",
+      "start": 153.5,
+      "app": "Acrobat",
+      "window": "INV-8830.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy total amount from INV-8830.pdf",
+      "active": 2.5,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [
+        "Total amount"
+      ],
+      "events": [
+        {
+          "t": 153.5,
+          "action": "copy",
+          "target": "Total amount",
+          "text": "1,265.00"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "timecode": "02:36",
+      "start": 156.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "submit",
+      "label": "Post FB60 Vendor invoice",
+      "active": 8.5,
+      "wait_after": 31.0,
+      "wait_on": "SAP GUI",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [
+        "Amount"
+      ],
+      "events": [
+        {
+          "t": 156.0,
+          "action": "paste",
+          "target": "Amount",
+          "text": "1,265.00"
+        },
+        {
+          "t": 161.1,
+          "action": "click",
+          "target": "Tax code V1",
+          "text": ""
+        },
+        {
+          "t": 164.5,
+          "action": "submit",
+          "target": "Post",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "timecode": "03:16",
+      "start": 195.5,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "read",
+      "label": "Read document number in FB60 Vendor invoice",
+      "active": 6.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [
+        "Document number"
+      ],
+      "events": [
+        {
+          "t": 195.5,
+          "action": "read",
+          "target": "Document number",
+          "text": "5100004472"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "timecode": "03:22",
+      "start": 201.5,
+      "app": "Excel",
+      "window": "AP tracker.xlsx",
+      "actor": "AP clerk",
+      "kind": "type",
+      "label": "Type document number, amount and vendor in AP tracker.xlsx",
+      "active": 16.1,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [
+        "Document number",
+        "Amount",
+        "Vendor"
+      ],
+      "events": [
+        {
+          "t": 201.5,
+          "action": "click",
+          "target": "Next empty row",
+          "text": ""
+        },
+        {
+          "t": 204.9,
+          "action": "type",
+          "target": "Document number",
+          "text": "5100004472"
+        },
+        {
+          "t": 209.1,
+          "action": "type",
+          "target": "Amount",
+          "text": "1,265.00"
+        },
+        {
+          "t": 212.5,
+          "action": "type",
+          "target": "Vendor",
+          "text": "Contoso Paper"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "timecode": "03:38",
+      "start": 217.6,
+      "app": "Outlook",
+      "window": "Inbox - Accounts Payable",
+      "actor": "AP clerk",
+      "kind": "submit",
+      "label": "Move to Processed",
+      "active": 5.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 2,
+      "fields": [],
+      "events": [
+        {
+          "t": 217.6,
+          "action": "submit",
+          "target": "Move to Processed",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "timecode": "03:43",
+      "start": 222.6,
+      "app": "Outlook",
+      "window": "Inbox - Accounts Payable",
+      "actor": "AP clerk",
+      "kind": "open",
+      "label": "Open INV-0457.pdf",
+      "active": 7.2,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [],
+      "events": [
+        {
+          "t": 222.6,
+          "action": "click",
+          "target": "Invoice INV-0457 from Fabrikam Freight",
+          "text": ""
+        },
+        {
+          "t": 225.8,
+          "action": "open",
+          "target": "INV-0457.pdf",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "timecode": "03:50",
+      "start": 229.8,
+      "app": "Acrobat",
+      "window": "INV-0457.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy vendor ID from INV-0457.pdf",
+      "active": 7.2,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [
+        "Vendor ID"
+      ],
+      "events": [
+        {
+          "t": 229.8,
+          "action": "scroll",
+          "target": "Invoice header",
+          "text": ""
+        },
+        {
+          "t": 234.6,
+          "action": "copy",
+          "target": "Vendor ID",
+          "text": "V-10981"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "timecode": "03:57",
+      "start": 237.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "paste",
+      "label": "Paste vendor into SAP GUI",
+      "active": 7.2,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [
+        "Vendor"
+      ],
+      "events": [
+        {
+          "t": 237.0,
+          "action": "paste",
+          "target": "Vendor",
+          "text": "V-10981"
+        },
+        {
+          "t": 240.2,
+          "action": "click",
+          "target": "Vendor lookup",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "timecode": "04:04",
+      "start": 244.2,
+      "app": "Acrobat",
+      "window": "INV-0457.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy invoice number from INV-0457.pdf",
+      "active": 2.4,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [
+        "Invoice number"
+      ],
+      "events": [
+        {
+          "t": 244.2,
+          "action": "copy",
+          "target": "Invoice number",
+          "text": "INV-0457"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "timecode": "04:07",
+      "start": 246.6,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "paste",
+      "label": "Paste reference into SAP GUI",
+      "active": 4.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [
+        "Reference"
+      ],
+      "events": [
+        {
+          "t": 246.6,
+          "action": "paste",
+          "target": "Reference",
+          "text": "INV-0457"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "timecode": "04:11",
+      "start": 250.6,
+      "app": "Acrobat",
+      "window": "INV-0457.pdf",
+      "actor": "AP clerk",
+      "kind": "copy",
+      "label": "Copy total amount from INV-0457.pdf",
+      "active": 2.4,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [
+        "Total amount"
+      ],
+      "events": [
+        {
+          "t": 250.6,
+          "action": "copy",
+          "target": "Total amount",
+          "text": "9,940.00"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "timecode": "04:13",
+      "start": 253.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "submit",
+      "label": "Post FB60 Vendor invoice",
+      "active": 8.0,
+      "wait_after": 22.0,
+      "wait_on": "SAP GUI",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [
+        "Amount"
+      ],
+      "events": [
+        {
+          "t": 253.0,
+          "action": "paste",
+          "target": "Amount",
+          "text": "9,940.00"
+        },
+        {
+          "t": 257.8,
+          "action": "click",
+          "target": "Tax code V1",
+          "text": ""
+        },
+        {
+          "t": 261.0,
+          "action": "submit",
+          "target": "Post",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "timecode": "04:43",
+      "start": 283.0,
+      "app": "SAP GUI",
+      "window": "FB60 Vendor invoice",
+      "actor": "AP clerk",
+      "kind": "read",
+      "label": "Read document number in FB60 Vendor invoice",
+      "active": 5.6,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [
+        "Document number"
+      ],
+      "events": [
+        {
+          "t": 283.0,
+          "action": "read",
+          "target": "Document number",
+          "text": "5100004473"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "timecode": "04:49",
+      "start": 288.6,
+      "app": "Excel",
+      "window": "AP tracker.xlsx",
+      "actor": "AP clerk",
+      "kind": "type",
+      "label": "Type document number, amount and vendor in AP tracker.xlsx",
+      "active": 15.2,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [
+        "Document number",
+        "Amount",
+        "Vendor"
+      ],
+      "events": [
+        {
+          "t": 288.6,
+          "action": "click",
+          "target": "Next empty row",
+          "text": ""
+        },
+        {
+          "t": 291.8,
+          "action": "type",
+          "target": "Document number",
+          "text": "5100004473"
+        },
+        {
+          "t": 295.8,
+          "action": "type",
+          "target": "Amount",
+          "text": "9,940.00"
+        },
+        {
+          "t": 299.0,
+          "action": "type",
+          "target": "Vendor",
+          "text": "Fabrikam Freight"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "timecode": "05:04",
+      "start": 303.8,
+      "app": "Outlook",
+      "window": "Inbox - Accounts Payable",
+      "actor": "AP clerk",
+      "kind": "submit",
+      "label": "Move to Processed",
+      "active": 6.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 1,
+      "iteration": 3,
+      "fields": [],
+      "events": [
+        {
+          "t": 303.8,
+          "action": "submit",
+          "target": "Move to Processed",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "timecode": "05:10",
+      "start": 309.8,
+      "app": "Excel",
+      "window": "AP tracker.xlsx",
+      "actor": "AP clerk",
+      "kind": "submit",
+      "label": "Save AP tracker.xlsx",
+      "active": 5.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 0,
+      "iteration": 0,
+      "fields": [],
+      "events": [
+        {
+          "t": 309.8,
+          "action": "submit",
+          "target": "Save",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "timecode": "05:15",
+      "start": 314.8,
+      "app": "Teams",
+      "window": "Chat - Dana Whitfield (Approver)",
+      "actor": "AP clerk",
+      "kind": "send",
+      "label": "Send message to Approver",
+      "active": 11.0,
+      "wait_after": 0.0,
+      "wait_on": "",
+      "loop": 0,
+      "iteration": 0,
+      "fields": [
+        "Message"
+      ],
+      "events": [
+        {
+          "t": 314.8,
+          "action": "type",
+          "target": "Message",
+          "text": "3 invoices posted today, 16,017.50 total. Ready for approval."
+        },
+        {
+          "t": 323.8,
+          "action": "send",
+          "target": "Approver",
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "systems": [
+    {
+      "name": "SAP GUI",
+      "steps": 14,
+      "active": 91.1,
+      "waiting": 89.0,
+      "entries": 10
+    },
+    {
+      "name": "Outlook",
+      "steps": 6,
+      "active": 39.8,
+      "waiting": 0.0,
+      "entries": 4
+    },
+    {
+      "name": "Acrobat",
+      "steps": 9,
+      "active": 39.6,
+      "waiting": 0.0,
+      "entries": 9
+    },
+    {
+      "name": "Excel",
+      "steps": 4,
+      "active": 55.3,
+      "waiting": 0.0,
+      "entries": 4
+    },
+    {
+      "name": "Teams",
+      "steps": 1,
+      "active": 11.0,
+      "waiting": 0.0,
+      "entries": 1
+    }
+  ],
+  "transfers": [
+    {
+      "method": "clipboard",
+      "field": "Vendor ID",
+      "to_field": "Vendor",
+      "value": "V-10442",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 4,
+      "to_step": 5
+    },
+    {
+      "method": "clipboard",
+      "field": "Invoice number",
+      "to_field": "Reference",
+      "value": "INV-2291",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 6,
+      "to_step": 7
+    },
+    {
+      "method": "clipboard",
+      "field": "Total amount",
+      "to_field": "Amount",
+      "value": "4,812.50",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 8,
+      "to_step": 9
+    },
+    {
+      "method": "rekey",
+      "field": "Document number",
+      "to_field": "Document number",
+      "value": "5100004471",
+      "from": "SAP GUI",
+      "to": "Excel",
+      "from_step": 10,
+      "to_step": 11
+    },
+    {
+      "method": "rekey",
+      "field": "Amount",
+      "to_field": "Amount",
+      "value": "4,812.50",
+      "from": "SAP GUI",
+      "to": "Excel",
+      "from_step": 9,
+      "to_step": 11
+    },
+    {
+      "method": "clipboard",
+      "field": "Vendor ID",
+      "to_field": "Vendor",
+      "value": "V-20017",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 14,
+      "to_step": 15
+    },
+    {
+      "method": "clipboard",
+      "field": "Invoice number",
+      "to_field": "Reference",
+      "value": "INV-8830",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 16,
+      "to_step": 17
+    },
+    {
+      "method": "clipboard",
+      "field": "Total amount",
+      "to_field": "Amount",
+      "value": "1,265.00",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 18,
+      "to_step": 19
+    },
+    {
+      "method": "rekey",
+      "field": "Document number",
+      "to_field": "Document number",
+      "value": "5100004472",
+      "from": "SAP GUI",
+      "to": "Excel",
+      "from_step": 20,
+      "to_step": 21
+    },
+    {
+      "method": "rekey",
+      "field": "Amount",
+      "to_field": "Amount",
+      "value": "1,265.00",
+      "from": "SAP GUI",
+      "to": "Excel",
+      "from_step": 19,
+      "to_step": 21
+    },
+    {
+      "method": "clipboard",
+      "field": "Vendor ID",
+      "to_field": "Vendor",
+      "value": "V-10981",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 24,
+      "to_step": 25
+    },
+    {
+      "method": "clipboard",
+      "field": "Invoice number",
+      "to_field": "Reference",
+      "value": "INV-0457",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 26,
+      "to_step": 27
+    },
+    {
+      "method": "clipboard",
+      "field": "Total amount",
+      "to_field": "Amount",
+      "value": "9,940.00",
+      "from": "Acrobat",
+      "to": "SAP GUI",
+      "from_step": 28,
+      "to_step": 29
+    },
+    {
+      "method": "rekey",
+      "field": "Document number",
+      "to_field": "Document number",
+      "value": "5100004473",
+      "from": "SAP GUI",
+      "to": "Excel",
+      "from_step": 30,
+      "to_step": 31
+    },
+    {
+      "method": "rekey",
+      "field": "Amount",
+      "to_field": "Amount",
+      "value": "9,940.00",
+      "from": "SAP GUI",
+      "to": "Excel",
+      "from_step": 29,
+      "to_step": 31
+    }
+  ],
+  "waits": [
+    {
+      "after_step": 1,
+      "seconds": 14.0,
+      "on": "SAP GUI"
+    },
+    {
+      "after_step": 9,
+      "seconds": 22.0,
+      "on": "SAP GUI"
+    },
+    {
+      "after_step": 19,
+      "seconds": 31.0,
+      "on": "SAP GUI"
+    },
+    {
+      "after_step": 29,
+      "seconds": 22.0,
+      "on": "SAP GUI"
+    }
+  ],
+  "loops": [
+    {
+      "first_step": 3,
+      "length": 10,
+      "iterations": 3,
+      "seconds": 286.8
+    }
+  ],
+  "people_handoffs": [
+    {
+      "step": 34,
+      "from": "AP clerk",
+      "to": "Approver"
+    }
+  ],
+  "candidates": [
+    {
+      "rank": 1,
+      "kind": "bridge",
+      "title": "Copy vendor ID, invoice number and total amount from Acrobat into SAP GUI",
+      "detail": "9 values moved by clipboard across 18 steps.",
+      "fix": "Capture the fields once and post them to SAP GUI: an import template, an integration, or a bot that reads Acrobat and fills SAP GUI.",
+      "systems": [
+        "Acrobat",
+        "SAP GUI"
+      ],
+      "steps": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "occurrences": 9,
+      "seconds": 103.1,
+      "fraction": 0.9,
+      "saving": 92.79,
+      "hours_per_year": 61.9
+    },
+    {
+      "rank": 2,
+      "kind": "wait",
+      "title": "Wait for SAP GUI 4 times",
+      "detail": "1m 29s watching the screen, the longest 31s.",
+      "fix": "Run the SAP GUI work in the background with a notification when it is done, or post in bulk, so nobody watches a spinner.",
+      "systems": [
+        "SAP GUI"
+      ],
+      "steps": [
+        1,
+        9,
+        19,
+        29
+      ],
+      "occurrences": 4,
+      "seconds": 89.0,
+      "fraction": 0.7,
+      "saving": 62.3,
+      "hours_per_year": 41.5
+    },
+    {
+      "rank": 3,
+      "kind": "rekey",
+      "title": "Re-type document number and amount from SAP GUI into Excel",
+      "detail": "6 values typed by hand that were already on screen in SAP GUI.",
+      "fix": "Let Excel pull the value from SAP GUI (a lookup, an export or a shared field) instead of typing it again.",
+      "systems": [
+        "SAP GUI",
+        "Excel"
+      ],
+      "steps": [
+        11,
+        21,
+        31
+      ],
+      "occurrences": 6,
+      "seconds": 50.3,
+      "fraction": 0.9,
+      "saving": 45.27,
+      "hours_per_year": 30.2
+    },
+    {
+      "rank": 4,
+      "kind": "switching",
+      "title": "Switch between 5 apps 27 times",
+      "detail": "About 2s to re-orient after each switch.",
+      "fix": "Put the source and the target side by side, or bring the fields into one screen.",
+      "systems": [
+        "Acrobat",
+        "Excel",
+        "Outlook",
+        "SAP GUI",
+        "Teams"
+      ],
+      "steps": [],
+      "occurrences": 27,
+      "seconds": 54.0,
+      "fraction": 0.5,
+      "saving": 27.0,
+      "hours_per_year": 18.0
+    },
+    {
+      "rank": 5,
+      "kind": "loop",
+      "title": "Repeat the same 10 steps 3 times",
+      "detail": "Steps 3 to 32, one pass per item, 1m 36s a pass.",
+      "fix": "Batch the items: work through them in one pass (a bulk upload, a list view or a mass-change screen) instead of one at a time.",
+      "systems": [
+        "Outlook",
+        "Acrobat",
+        "SAP GUI",
+        "Excel"
+      ],
+      "steps": [
+        13,
+        20,
+        22,
+        23,
+        30,
+        32
+      ],
+      "occurrences": 3,
+      "seconds": 37.4,
+      "fraction": 0.5,
+      "saving": 18.7,
+      "hours_per_year": 12.5
+    }
+  ],
+  "process": {
+    "width": 2712.0,
+    "height": 560.0,
+    "label_width": 150.0,
+    "lanes": [
+      {
+        "id": "Lane_1",
+        "name": "Acrobat",
+        "y": 0.0,
+        "h": 112.0
+      },
+      {
+        "id": "Lane_2",
+        "name": "SAP GUI",
+        "y": 112.0,
+        "h": 112.0
+      },
+      {
+        "id": "Lane_3",
+        "name": "Outlook",
+        "y": 224.0,
+        "h": 112.0
+      },
+      {
+        "id": "Lane_4",
+        "name": "Excel",
+        "y": 336.0,
+        "h": 112.0
+      },
+      {
+        "id": "Lane_5",
+        "name": "Teams",
+        "y": 448.0,
+        "h": 112.0
+      }
+    ],
+    "nodes": [
+      {
+        "id": "StartEvent_1",
+        "kind": "start",
+        "label": "Start",
+        "lane": 1,
+        "steps": [],
+        "seconds": 0.0,
+        "automatable": false,
+        "x": 174.0,
+        "y": 151.0,
+        "w": 34.0,
+        "h": 34.0
+      },
+      {
+        "id": "Task_1",
+        "kind": "task",
+        "label": "Open FB60",
+        "lane": 1,
+        "steps": [
+          1
+        ],
+        "seconds": 0.0,
+        "automatable": false,
+        "x": 238.0,
+        "y": 132.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Timer_1",
+        "kind": "timer",
+        "label": "Wait 14s for SAP GUI",
+        "lane": 1,
+        "steps": [
+          1
+        ],
+        "seconds": 14.0,
+        "automatable": false,
+        "x": 396.0,
+        "y": 151.0,
+        "w": 34.0,
+        "h": 34.0
+      },
+      {
+        "id": "Task_2",
+        "kind": "task",
+        "label": "Type company code in FB60 Vendor invoice",
+        "lane": 1,
+        "steps": [
+          2
+        ],
+        "seconds": 9.0,
+        "automatable": false,
+        "x": 460.0,
+        "y": 132.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_3",
+        "kind": "task",
+        "label": "Open INV-2291.pdf",
+        "lane": 2,
+        "steps": [
+          3,
+          13,
+          23
+        ],
+        "seconds": 7.933,
+        "automatable": false,
+        "x": 618.0,
+        "y": 244.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_4",
+        "kind": "task",
+        "label": "Copy vendor ID from INV-2291.pdf",
+        "lane": 0,
+        "steps": [
+          4,
+          14,
+          24
+        ],
+        "seconds": 7.933,
+        "automatable": true,
+        "x": 776.0,
+        "y": 20.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_5",
+        "kind": "task",
+        "label": "Paste vendor into SAP GUI",
+        "lane": 1,
+        "steps": [
+          5,
+          15,
+          25
+        ],
+        "seconds": 7.933,
+        "automatable": true,
+        "x": 934.0,
+        "y": 132.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_6",
+        "kind": "task",
+        "label": "Copy invoice number from INV-2291.pdf",
+        "lane": 0,
+        "steps": [
+          6,
+          16,
+          26
+        ],
+        "seconds": 2.633,
+        "automatable": true,
+        "x": 1092.0,
+        "y": 20.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_7",
+        "kind": "task",
+        "label": "Paste reference into SAP GUI",
+        "lane": 1,
+        "steps": [
+          7,
+          17,
+          27
+        ],
+        "seconds": 4.4,
+        "automatable": true,
+        "x": 1250.0,
+        "y": 132.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_8",
+        "kind": "task",
+        "label": "Copy total amount from INV-2291.pdf",
+        "lane": 0,
+        "steps": [
+          8,
+          18,
+          28
+        ],
+        "seconds": 2.633,
+        "automatable": true,
+        "x": 1408.0,
+        "y": 20.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_9",
+        "kind": "task",
+        "label": "Post FB60 Vendor invoice",
+        "lane": 1,
+        "steps": [
+          9,
+          19,
+          29
+        ],
+        "seconds": 8.833,
+        "automatable": true,
+        "x": 1566.0,
+        "y": 132.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Timer_9",
+        "kind": "timer",
+        "label": "Wait 25s for SAP GUI",
+        "lane": 1,
+        "steps": [
+          9,
+          19,
+          29
+        ],
+        "seconds": 25.0,
+        "automatable": false,
+        "x": 1724.0,
+        "y": 151.0,
+        "w": 34.0,
+        "h": 34.0
+      },
+      {
+        "id": "Task_10",
+        "kind": "task",
+        "label": "Read document number in FB60 Vendor invoice",
+        "lane": 1,
+        "steps": [
+          10,
+          20,
+          30
+        ],
+        "seconds": 6.2,
+        "automatable": false,
+        "x": 1788.0,
+        "y": 132.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_11",
+        "kind": "task",
+        "label": "Type document number, amount and vendor in AP tracker.xlsx",
+        "lane": 3,
+        "steps": [
+          11,
+          21,
+          31
+        ],
+        "seconds": 16.767,
+        "automatable": true,
+        "x": 1946.0,
+        "y": 356.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_12",
+        "kind": "task",
+        "label": "Move to Processed",
+        "lane": 2,
+        "steps": [
+          12,
+          22,
+          32
+        ],
+        "seconds": 5.333,
+        "automatable": false,
+        "x": 2104.0,
+        "y": 244.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Gateway_1",
+        "kind": "gateway",
+        "label": "More items?",
+        "lane": 2,
+        "steps": [],
+        "seconds": 0.0,
+        "automatable": false,
+        "x": 2262.0,
+        "y": 257.0,
+        "w": 46.0,
+        "h": 46.0
+      },
+      {
+        "id": "Task_33",
+        "kind": "task",
+        "label": "Save AP tracker.xlsx",
+        "lane": 3,
+        "steps": [
+          33
+        ],
+        "seconds": 5.0,
+        "automatable": false,
+        "x": 2338.0,
+        "y": 356.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "Task_34",
+        "kind": "task",
+        "label": "Send message to Approver",
+        "lane": 4,
+        "steps": [
+          34
+        ],
+        "seconds": 11.0,
+        "automatable": false,
+        "x": 2496.0,
+        "y": 468.0,
+        "w": 128.0,
+        "h": 72.0
+      },
+      {
+        "id": "EndEvent_1",
+        "kind": "end",
+        "label": "Done",
+        "lane": 4,
+        "steps": [],
+        "seconds": 0.0,
+        "automatable": false,
+        "x": 2654.0,
+        "y": 487.0,
+        "w": 34.0,
+        "h": 34.0
+      }
+    ],
+    "flows": [
+      {
+        "id": "Flow_1",
+        "source": "StartEvent_1",
+        "target": "Task_1",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            208.0,
+            168.0
+          ],
+          [
+            238.0,
+            168.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_2",
+        "source": "Task_1",
+        "target": "Timer_1",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            366.0,
+            168.0
+          ],
+          [
+            396.0,
+            168.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_3",
+        "source": "Timer_1",
+        "target": "Task_2",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            430.0,
+            168.0
+          ],
+          [
+            460.0,
+            168.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_4",
+        "source": "Task_2",
+        "target": "Task_3",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            588.0,
+            168.0
+          ],
+          [
+            603.0,
+            168.0
+          ],
+          [
+            603.0,
+            280.0
+          ],
+          [
+            618.0,
+            280.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_5",
+        "source": "Task_3",
+        "target": "Task_4",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            746.0,
+            280.0
+          ],
+          [
+            761.0,
+            280.0
+          ],
+          [
+            761.0,
+            56.0
+          ],
+          [
+            776.0,
+            56.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_6",
+        "source": "Task_4",
+        "target": "Task_5",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            904.0,
+            56.0
+          ],
+          [
+            919.0,
+            56.0
+          ],
+          [
+            919.0,
+            168.0
+          ],
+          [
+            934.0,
+            168.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_7",
+        "source": "Task_5",
+        "target": "Task_6",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            1062.0,
+            168.0
+          ],
+          [
+            1077.0,
+            168.0
+          ],
+          [
+            1077.0,
+            56.0
+          ],
+          [
+            1092.0,
+            56.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_8",
+        "source": "Task_6",
+        "target": "Task_7",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            1220.0,
+            56.0
+          ],
+          [
+            1235.0,
+            56.0
+          ],
+          [
+            1235.0,
+            168.0
+          ],
+          [
+            1250.0,
+            168.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_9",
+        "source": "Task_7",
+        "target": "Task_8",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            1378.0,
+            168.0
+          ],
+          [
+            1393.0,
+            168.0
+          ],
+          [
+            1393.0,
+            56.0
+          ],
+          [
+            1408.0,
+            56.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_10",
+        "source": "Task_8",
+        "target": "Task_9",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            1536.0,
+            56.0
+          ],
+          [
+            1551.0,
+            56.0
+          ],
+          [
+            1551.0,
+            168.0
+          ],
+          [
+            1566.0,
+            168.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_11",
+        "source": "Task_9",
+        "target": "Timer_9",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            1694.0,
+            168.0
+          ],
+          [
+            1724.0,
+            168.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_12",
+        "source": "Timer_9",
+        "target": "Task_10",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            1758.0,
+            168.0
+          ],
+          [
+            1788.0,
+            168.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_13",
+        "source": "Task_10",
+        "target": "Task_11",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            1916.0,
+            168.0
+          ],
+          [
+            1931.0,
+            168.0
+          ],
+          [
+            1931.0,
+            392.0
+          ],
+          [
+            1946.0,
+            392.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_14",
+        "source": "Task_11",
+        "target": "Task_12",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            2074.0,
+            392.0
+          ],
+          [
+            2089.0,
+            392.0
+          ],
+          [
+            2089.0,
+            280.0
+          ],
+          [
+            2104.0,
+            280.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_15",
+        "source": "Task_12",
+        "target": "Gateway_1",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            2232.0,
+            280.0
+          ],
+          [
+            2262.0,
+            280.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_16",
+        "source": "Gateway_1",
+        "target": "Task_33",
+        "label": "No",
+        "back": false,
+        "points": [
+          [
+            2308.0,
+            280.0
+          ],
+          [
+            2323.0,
+            280.0
+          ],
+          [
+            2323.0,
+            392.0
+          ],
+          [
+            2338.0,
+            392.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_17",
+        "source": "Task_33",
+        "target": "Task_34",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            2466.0,
+            392.0
+          ],
+          [
+            2481.0,
+            392.0
+          ],
+          [
+            2481.0,
+            504.0
+          ],
+          [
+            2496.0,
+            504.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_18",
+        "source": "Task_34",
+        "target": "EndEvent_1",
+        "label": "",
+        "back": false,
+        "points": [
+          [
+            2624.0,
+            504.0
+          ],
+          [
+            2654.0,
+            504.0
+          ]
+        ]
+      },
+      {
+        "id": "Flow_19",
+        "source": "Gateway_1",
+        "target": "Task_3",
+        "label": "Yes, 3 passes",
+        "back": true,
+        "points": [
+          [
+            2285.0,
+            257.0
+          ],
+          [
+            2285.0,
+            10.0
+          ],
+          [
+            682.0,
+            10.0
+          ],
+          [
+            682.0,
+            244.0
+          ]
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "wait": 8.0,
+    "idle": 300.0,
+    "tail": 2.0,
+    "runs_per_week": 50.0,
+    "weeks_per_year": 48.0,
+    "paused": 0.0,
+    "process": ""
+  },
+  "warnings": [],
+  "badge": {
+    "url": "https://img.shields.io/badge/as--is%20process-34%20steps%20%C2%B7%2067%25%20automatable-EA580C",
+    "markdown": "![as-is process: 34 steps · 67% automatable](https://img.shields.io/badge/as--is%20process-34%20steps%20%C2%B7%2067%25%20automatable-EA580C)"
+  },
+  "llm": {
+    "commentary": "",
+    "note": ""
+  }
+}

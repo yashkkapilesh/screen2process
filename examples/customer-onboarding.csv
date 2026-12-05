@@ -1,0 +1,28 @@
+timestamp,application,window_title,event_type,element,value,user
+2026-12-03T09:14:00,Gmail,Inbox,left_click,New customer: Lumen Health (signed order form),,CS onboarding
+2026-12-03T09:14:04,Gmail,New customer: Lumen Health,read,Order form,ORD-77120,CS onboarding
+2026-12-03T09:14:13,Gmail,New customer: Lumen Health,ctrl+c,Company name,Lumen Health Inc.,CS onboarding
+2026-12-03T09:14:18,Salesforce,Accounts | Salesforce,left_click,New account,,CS onboarding
+2026-12-03T09:14:24,Salesforce,New Account | Salesforce,ctrl+v,Account name,Lumen Health Inc.,CS onboarding
+2026-12-03T09:14:28,Gmail,New customer: Lumen Health,ctrl+c,Billing contact,priya.nair@lumenhealth.example,CS onboarding
+2026-12-03T09:14:31,Salesforce,New Account | Salesforce,ctrl+v,Billing email,priya.nair@lumenhealth.example,CS onboarding
+2026-12-03T09:14:36,Gmail,New customer: Lumen Health,ctrl+c,Seats,120,CS onboarding
+2026-12-03T09:14:39,Salesforce,New Account | Salesforce,ctrl+v,Licensed seats,120,CS onboarding
+2026-12-03T09:14:43,Salesforce,New Account | Salesforce,keypress,Plan,Business annual,CS onboarding
+2026-12-03T09:14:49,Salesforce,New Account | Salesforce,save,Save,,CS onboarding
+2026-12-03T09:15:01,Salesforce,Lumen Health Inc. | Salesforce,view,Account ID,001Hs00003XyZ1,CS onboarding
+2026-12-03T09:15:07,DocuSign,Envelopes,left_click,New envelope,,CS onboarding
+2026-12-03T09:15:11,DocuSign,New envelope,upload,Master services agreement.pdf,,CS onboarding
+2026-12-03T09:15:27,DocuSign,New envelope,keypress,Recipient,priya.nair@lumenhealth.example,CS onboarding
+2026-12-03T09:15:34,DocuSign,New envelope,keypress,Reference,001Hs00003XyZ1,CS onboarding
+2026-12-03T09:15:39,DocuSign,New envelope,send,Send envelope,,CS onboarding
+2026-12-03T09:16:04,DocuSign,Envelope sent,view,Envelope ID,ENV-55190,CS onboarding
+2026-12-03T09:16:10,Salesforce,Lumen Health Inc. | Salesforce,keypress,Contract envelope,ENV-55190,CS onboarding
+2026-12-03T09:16:14,Salesforce,Lumen Health Inc. | Salesforce,save,Save,,CS onboarding
+2026-12-03T09:16:24,Jira,Create issue,left_click,Project: Onboarding,,CS onboarding
+2026-12-03T09:16:28,Jira,Create issue,keypress,Summary,Provision Lumen Health Inc. (120 seats),CS onboarding
+2026-12-03T09:16:36,Jira,Create issue,keypress,Order,ORD-77120,CS onboarding
+2026-12-03T09:16:41,Jira,Create issue,save,Create,,CS onboarding
+2026-12-03T09:16:50,Jira,ONB-412,view,Issue key,ONB-412,CS onboarding
+2026-12-03T09:16:55,Slack,#cs-onboarding,keypress,Message,New customer Lumen Health Inc. is in. Provisioning ONB-412,CS onboarding
+2026-12-03T09:17:06,Slack,#cs-onboarding,send_message,Solutions engineering,,CS onboarding

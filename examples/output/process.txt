@@ -1,0 +1,71 @@
+screen2process  invoice-entry.json  Vendor invoice entry
+
+47% of vendor invoice entry is copying data between systems
+A 5m 26s recording: 34 steps across 5 systems, 27 handoffs and 1m 29s waiting.
+A script or integration could take over about 3m 39s of every run, 146 hours a
+year at 50 runs a week.
+
+  Recording length   05:26
+  Steps              34 across 5 systems
+  Handoffs           27 between apps, 1 to people
+  Waiting            1m 29s (27% of the run)
+  Automatable        3m 39s a run (67%), 146 h a year at 50 runs a week
+
+Steps
+
+    #  Time   System   Step                                       Active  Wait
+    1  00:00  SAP GUI  Open FB60                                      0s   14s
+    2  00:14  SAP GUI  Type company code in FB60 Vendor invoice       9s
+    3  00:23  Outlook  Open INV-2291.pdf                              9s
+    4  00:32  Acrobat  Copy vendor ID from INV-2291.pdf               9s
+    5  00:41  SAP GUI  Paste vendor into SAP GUI                      9s
+    6  00:50  Acrobat  Copy invoice number from INV-2291.pdf          3s
+    7  00:53  SAP GUI  Paste reference into SAP GUI                   5s
+    8  00:58  Acrobat  Copy total amount from INV-2291.pdf            3s
+    9  01:01  SAP GUI  Post FB60 Vendor invoice                      10s   22s
+   10  01:33  SAP GUI  Read document number in FB60 Vendor invoi…     7s
+   11  01:40  Excel    Type document number, amount and vendor i…    19s
+   12  01:59  Outlook  Move to Processed                              5s
+       steps 13 to 32: passes 2 to 3 of the same 10 steps
+   33  05:10  Excel    Save AP tracker.xlsx                           5s
+   34  05:15  Teams    Send message to Approver                      11s
+
+Automation candidates
+
+   1  Copy vendor ID, invoice number and total amount from Acrobat into SAP GUI
+      Copy-paste bridge, 1m 43s a run, saves up to 1m 33s (61.9 h a year at 50
+      runs a week)
+      Capture the fields once and post them to SAP GUI: an import template, an
+      integration, or a bot that reads Acrobat and fills SAP GUI.
+   2  Wait for SAP GUI 4 times
+      Waiting, 1m 29s a run, saves up to 1m 2s (41.5 h a year at 50 runs a
+      week)
+      Run the SAP GUI work in the background with a notification when it is
+      done, or post in bulk, so nobody watches a spinner.
+   3  Re-type document number and amount from SAP GUI into Excel
+      Re-keying, 50s a run, saves up to 45s (30.2 h a year at 50 runs a week)
+      Let Excel pull the value from SAP GUI (a lookup, an export or a shared
+      field) instead of typing it again.
+   4  Switch between 5 apps 27 times
+      App switching, 54s a run, saves up to 27s (18 h a year at 50 runs a
+      week)
+      Put the source and the target side by side, or bring the fields into one
+      screen.
+   5  Repeat the same 10 steps 3 times
+      Repetition, 37s a run, saves up to 19s (12.5 h a year at 50 runs a week)
+      Batch the items: work through them in one pass (a bulk upload, a list
+      view or a mass-change screen) instead of one at a time.
+
+Systems
+
+  System               Steps  Hands-on  Waiting  Switched in
+  SAP GUI                 14    1m 31s   1m 29s           10
+  Outlook                  6       40s                     4
+  Acrobat                  9       40s                     9
+  Excel                    4       55s                     4
+  Teams                    1       11s                     1
+
+People handoffs
+
+  step 34   AP clerk to Approver
+

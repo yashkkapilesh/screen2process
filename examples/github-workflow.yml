@@ -1,0 +1,22 @@
+# .github/workflows/process-map.yml: re-map the as-is process whenever a new click log lands.
+name: As-is process map
+on:
+  push:
+    paths: ["recordings/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: yashkkapilesh/screen2process@v0.1.0   # pin to a commit SHA in production
+        id: map
+        with:
+          events: recordings/invoice-entry.json
+          max-handoffs: "40"
+      - name: Show the finding
+        env:
+          SHARE: ${{ steps.map.outputs.automatable-share }}
+        run: echo "automatable share of a run: $SHARE (full report in the job summary)"

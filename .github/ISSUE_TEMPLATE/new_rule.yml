@@ -1,0 +1,25 @@
+name: New automation rule or input format
+description: Propose a pattern to detect (an automation candidate) or a recorder export to read
+labels: ["rule"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Rule or format name
+      placeholder: "Lookup in one system, then type the result into another"
+    validations:
+      required: true
+  - type: textarea
+    id: events
+    attributes:
+      label: A few made-up events that show the pattern (or the export's header row)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters and the fix you would suggest
+      description: "e.g. 'the same value is typed in three systems; a shared lookup or an integration removes two of them'."
+    validations:
+      required: true
